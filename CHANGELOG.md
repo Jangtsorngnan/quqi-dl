@@ -6,6 +6,7 @@
 - YouTube 家族（含 `youtu.be`）仍采集 `youtube.com` + `google.com` 并写入 `youtube_cookies.txt`，下载前刷新路径与 OVD 互操作完全不变；仅 YouTube 视频页触发点图标检测，非 YouTube 页不再误报「检测失败」。
 - 权限收放：`host_permissions` 扩为 `https://*/*` + `http://*/*`（非 Secure Cookie 必需），不申请 `tabs`；host 侧文件名白名单强制 `_cookies.txt` 后缀并做路径/重解析点校验，`cookie_format.mjs` 补 Unicode 行分隔符过滤。
 - 三组对抗子代理交叉纠察后裁决：按站点隔离文件而非混写单一文件、采用最小全站权限而非 `<all_urls>`、禁止全量导出其他站点 Cookie；第二轮对抗再补：扩展与本机组件版本不一致时禁止写盘（防止旧 host 把任意站点 Cookie 覆盖进 `youtube_cookies.txt`）、共享托管后缀回退完整 host 防跨租户采集、按页面协议构造 CHIPS 分区并过滤外分区、无法定位 Cookie store 时宁可不导出、切标签清除残留检测态。
+- 许可与打包：本体改为 GPL-3.0-or-later；Windows 发布包内置官方 `yt-dlp.exe`（2026.12.12，SHA-256 校验），附 `SOURCES.txt` 源码要约与 `THIRD_PARTY_NOTICES.md` 归属说明，源码仓库仍不放二进制。
 - 验证：37 项 Python + 15 项 JS 单测与 CI 一致性校验全过。
 
 ## 4.4.0 (2026-12-28)

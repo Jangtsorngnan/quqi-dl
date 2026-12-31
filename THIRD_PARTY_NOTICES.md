@@ -1,9 +1,9 @@
 # 第三方声明（Third-Party Notices）
 
-「曲奇获取」本体（Chrome 扩展 JS 与 Python Native Messaging host）以 MIT License 授权，见 [LICENSE](LICENSE)。
+「曲奇获取」本体（Chrome 扩展 JS 与 Python Native Messaging host）以 GPL-3.0-or-later 授权，见 [LICENSE](LICENSE)。
 以下组件以各自独立协议授权；本文件仅作归属与合规说明，不变更其条款。
 
-## 1. yt-dlp（运行时外部工具，不随仓库分发）
+## 1. yt-dlp（随 Windows 发布包分发，源码仓库不含）
 
 - 项目主页：https://github.com/yt-dlp/yt-dlp
 - 源码协议：The Unlicense（https://github.com/yt-dlp/yt-dlp/blob/master/LICENSE）
@@ -12,10 +12,13 @@
   双许可与 Microsoft Distributable Code 限制，详见
   https://github.com/yt-dlp/yt-dlp#licensing 与
   https://github.com/yt-dlp/yt-dlp/blob/master/THIRD_PARTY_LICENSES.txt
-- 分发方式：本仓库**不包含** `yt-dlp.exe`。`install.py` 在首次安装时从官方 Release
-  下载 `yt-dlp.exe` 并对照同一 Release 的 `SHA2-256SUMS`（兼容旧版 `SHA256SUMS`）校验；也可复用本机已安装的副本。
-  本项目仅以独立子进程命令行调用，未修改该程序，也不构成其衍生作品。若日后随包分发 `yt-dlp.exe`，
-  须按 GPL-3.0-or-later 履行许可与源码提供义务。
+- 分发方式：源码仓库**不包含** `yt-dlp.exe`（`.gitignore` 排除，CI 校验）；Windows 发布包
+  随附官方未修改的 `yt-dlp.exe`（2026.12.12，SHA-256
+  `4ecf269cf8d492df9a1e5c8b52658a2b531bb18cb7739045229707fa3d8c76b6`，与官方 `SHA2-256SUMS` 一致），
+  放在 `native-host\bin\` 供 `install.py` 优先复用；离线源码安装则由安装器从官方 Release 下载并校验，
+  也可复用本机已有副本。仅以独立子进程调用，未修改该程序。
+- 源码提供：发布包内 `SOURCES.txt` 依 GPL-3.0 第 6 节给出书面要约，列明本项目与 yt-dlp 对应版本源码地址
+  及第三方许可文本位置。
 
 ## 2. Get cookies.txt LOCALLY（设计参考与致谢）
 

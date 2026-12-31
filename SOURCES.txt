@@ -1,0 +1,15 @@
+Source code offer (GPL-3.0 section 6)
+
+This distribution includes the unmodified upstream binary yt-dlp.exe
+version 2026.12.12 (SHA-256 4ecf269cf8d492df9a1e5c8b52658a2b531bb18cb7739045229707fa3d8c76b6),
+licensed under GPL-3.0-or-later as a bundled work.
+
+Corresponding source is available at no charge from the upstream project:
+  https://github.com/yt-dlp/yt-dlp/tree/2026.12.12
+  https://github.com/yt-dlp/yt-dlp/releases/tag/2026.12.12
+Third-party licenses bundled in that binary:
+  THIRD_PARTY_LICENSES.txt in the upstream release assets.
+
+Source of Quqi Getter itself:
+  https://github.com/Jangtsorngnan/quqi-cookie-getter
+License: GPL-3.0-or-later (see LICENSE.txt).
