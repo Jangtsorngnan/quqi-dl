@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Check Python syntax
+        run: python -m py_compile native-host/quqi_host.py native-host/install.py native-host/uninstall.py
+
+      - name: Check JavaScript syntax
+        shell: bash
+        run: |
+          for f in extension/*.mjs extension/modules/*.mjs; do node --check "$f"; done
+
+      - name: Python unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: JS unit tests
+        run: node --test tests/test_extension.mjs
+
+      - name: Verify extension ID consistency
+        shell: bash
+        run: |
+          python - <<'PY'
+          import base64, hashlib, json, pathlib, re
+          root = pathlib.Path('.')
+          m = json.loads((root/'extension/manifest.json').read_text(encoding='utf-8'))
+          eid = ''.join(chr(ord('a')+int(c,16)) for c in hashlib.sha256(base64.b64decode(m['key'])).hexdigest()[:32])
+          host = (root/'native-host/quqi_host.py').read_text(encoding='utf-8')
+          inst = (root/'native-host/install.py').read_text(encoding='utf-8')
+          assert f"EXT_ID = \"{eid}\"" in host, 'quqi_host.py EXT_ID mismatch'
+          assert 'EXT_ID = q.EXT_ID' in inst, 'install.py must reuse q.EXT_ID'
+          hv = re.search(r'^HOST_VERSION = "([^"]+)"', host, re.M)
+          assert hv and m['version'] == hv.group(1), 'manifest/host version mismatch'
+          changelog = (root/'CHANGELOG.md').read_text(encoding='utf-8')
+          assert re.search(r'^## ' + re.escape(m['version']) + r' ', changelog, re.M), 'CHANGELOG missing current version'
+          assert 'downloads' not in m['permissions'], 'unused downloads permission'
+          assert 'QUQI|EXIT|' in host and 'def classify_job(' in host, 'exit sentinel/classifier missing'
+          assert '"-P", "home:" + output_dir' in host and '"-P", "temp:" + temp_dir' in host, 'temp isolation missing'
+          assert 'def atomic_write_bytes(' in host and 'def active_job_ids(' in host, 'shared helpers missing'
+          assert 'def build_probe_cmd(' in host and 'def handle_probe(' in host and 'PROBES_DIR' in host, 'probe isolation missing'
+          assert '"--simulate", "-J"' in host, 'probe must be metadata-only'
+          assert "type: 'probe'" in (root/'extension/popup.mjs').read_text(encoding='utf-8'), 'popup must trigger probe on open'
+          assert 'def handle_cancel(' in host and 'def format_signature(' in host and 'manual=False' in host, 'resume/cancel missing'
+          assert 'def canonical_cookie_path(settings, filename=None)' in host and 'COOKIE_FILE = ' in host, 'per-site cookie isolation missing'
+          assert 'COOKIE_FILE.fullmatch(name)' in host and 'name.isascii()' in host, 'cookie filename guard missing'
+          assert "action: 'write', text, cookieDir, fileName" in (root/'extension/modules/native_bridge.mjs').read_text(encoding='utf-8'), 'write bridge missing fileName'
+          assert 'info?.version !== chrome.runtime.getManifest().version' in (root/'extension/background.mjs').read_text(encoding='utf-8'), 'host version guard missing'
+          allowed_hosts = {'http://*/*', 'https://*/*'}
+          assert set(m['host_permissions']) == allowed_hosts, 'host_permissions must match exact http(s) scope'
+          assert 'tabs' not in m['permissions'], 'tabs permission is unnecessary'
+          for required in ['extension/popup.html', 'extension/popup.css', 'extension/popup.mjs', 'docs/popup-preview.svg']:
+              assert (root/required).is_file(), f'missing UI/asset file: {required}'
+          readme = (root/'README.md').read_text(encoding='utf-8')
+          assert 'docs/popup-preview.svg' in readme, 'README must reference preview asset'
+          assert '<版权所有人' not in (root/'LICENSE').read_text(encoding='utf-8'), 'LICENSE placeholder left'
+          for forbidden in ['native-host/com.quqi.cookies.json', 'native-host/quqi_host.bat', 'native-host/config.json', 'native-host/bin/yt-dlp.exe']:
+              assert not (root/forbidden).exists(), f'generated/binary artifact committed: {forbidden}'
+          print('ID & layout OK:', eid, m['version'])
+          PY

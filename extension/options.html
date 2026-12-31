@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>曲奇获取 · 设置</title>
+  <link rel="stylesheet" href="options.css" />
+  <script src="options.mjs" type="module" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>曲奇获取</h1>
+      <p>点图标打开面板，选「一键下载」或「获取曲奇」。设置即时生效。</p>
+    </header>
+
+    <section class="card">
+      <h2>保存位置</h2>
+      <label class="field">
+        <span>曲奇保存目录（留空 = 程序根目录）</span>
+        <div class="inline">
+          <input id="cookieDir" type="text" placeholder="默认：程序根目录" />
+          <button id="openCookie" class="mini" type="button">打开</button>
+        </div>
+      </label>
+      <label class="field">
+        <span>视频下载目录（留空 = 默认下载目录）</span>
+        <div class="inline">
+          <input id="downloadDir" type="text" placeholder="使用默认下载目录" />
+          <button id="openFolder" class="mini" type="button">打开</button>
+        </div>
+      </label>
+      <p class="hint">当前曲奇：<code id="cookieFile">—</code></p>
+    </section>
+
+    <section class="card">
+      <h2>下载形式</h2>
+      <div class="row">
+        <label class="radio"><input type="radio" name="content" value="video" checked /><span>视频+音频</span></label>
+        <label class="radio"><input type="radio" name="content" value="audio" /><span>仅音频</span></label>
+      </div>
+      <label class="field">
+        <span>画质</span>
+        <select id="quality">
+          <option value="" selected>最高画质（默认）</option>
+          <option value="1440">1440p</option>
+          <option value="1080">1080p</option>
+          <option value="720">720p</option>
+          <option value="480">480p</option>
+        </select>
+      </label>
+      <p class="hint">默认取最高画质；可手动限分辨率。断点续传与失败自动重连已开启，文件名与容器沿用 Open Video Downloader（未安装时用 MP4）。</p>
+    </section>
+
+    <section class="card compact">
+      <label class="toggle"><input id="notify" type="checkbox" checked /><span>显示完成通知</span></label>
+      <p id="status" class="hint"></p>
+    </section>
+  </main>
+</body>
+</html>

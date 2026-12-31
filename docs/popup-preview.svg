@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 186" width="700" height="186" role="img" aria-label="曲奇获取 320×122 面板：空闲态与下载进度态">
+  <defs>
+    <style>
+      .t { font-family: "Segoe UI", "Microsoft YaHei", sans-serif; }
+      .label { font-size: 11px; fill: #9aa0a6; }
+      .h1 { font-size: 12px; font-weight: 600; fill: #eceef1; }
+      .status { font-size: 12px; font-weight: 600; fill: #eceef1; }
+      .meta { font-size: 10px; fill: #9aa0a6; }
+      .sub { font-size: 10px; fill: #9aa0a6; }
+      .btn { font-size: 11px; font-weight: 600; fill: #1b140c; }
+      .btn2 { font-size: 11px; fill: #9aa0a6; }
+      .sum { font-size: 10px; fill: #9aa0a6; }
+    </style>
+  </defs>
+  <rect width="700" height="186" rx="10" fill="#0e0f11"/>
+
+  <!-- 空闲态 -->
+  <text class="t label" x="12" y="18">空闲 · 打开面板不自动下载</text>
+  <g transform="translate(12,26)">
+    <rect width="320" height="122" rx="10" fill="#141517" stroke="#2e3035"/>
+    <text class="t h1" x="27" y="21">曲奇获取</text>
+    <circle cx="300" cy="17" r="7" fill="none" stroke="#9aa0a6" stroke-width="1.3"/>
+    <circle cx="300" cy="17" r="2.2" fill="none" stroke="#9aa0a6" stroke-width="1.3"/>
+    <path d="M300 10v3M300 21v3M293 17h3M304 17h3M295.1 12.1l2.1 2.1M302.8 19.8l2.1 2.1M304.9 12.1l-2.1 2.1M297.2 19.8l-2.1 2.1" stroke="#9aa0a6" stroke-width="1.1" stroke-linecap="round"/>
+
+    <rect x="10" y="31" width="300" height="45" rx="8" fill="#1c1d20" stroke="#2e3035"/>
+    <circle cx="21" cy="44" r="3" fill="#e8b26a"/>
+    <text class="t status" x="30" y="48">等待下载</text>
+    <rect x="19" y="56" width="282" height="4" rx="2" fill="#2b2d32"/>
+    <text class="t sub" x="19" y="70">点「一键下载」开始</text>
+
+    <rect x="10" y="82" width="128" height="26" rx="6" fill="#e8b26a"/>
+    <text class="t btn" x="74" y="99" text-anchor="middle">一键下载</text>
+    <rect x="143" y="82" width="86" height="26" rx="6" fill="#1c1d20" stroke="#2e3035"/>
+    <text class="t btn2" x="186" y="99" text-anchor="middle">获取曲奇</text>
+    <rect x="234" y="82" width="76" height="26" rx="6" fill="#1c1d20" stroke="#2e3035"/>
+    <text class="t btn2" x="272" y="99" text-anchor="middle">打开目录</text>
+
+    <line x1="10" y1="113" x2="310" y2="113" stroke="#2e3035"/>
+    <text class="t sum" x="12" y="120">▸ 最近记录</text>
+  </g>
+
+  <!-- 下载中 -->
+  <text class="t label" x="368" y="18">下载中 · 百分比 / 速度 / 剩余时间</text>
+  <g transform="translate(368,26)">
+    <rect width="320" height="122" rx="10" fill="#141517" stroke="#2e3035"/>
+    <text class="t h1" x="27" y="21">曲奇获取</text>
+    <circle cx="300" cy="17" r="7" fill="none" stroke="#9aa0a6" stroke-width="1.3"/>
+    <circle cx="300" cy="17" r="2.2" fill="none" stroke="#9aa0a6" stroke-width="1.3"/>
+    <path d="M300 10v3M300 21v3M293 17h3M304 17h3M295.1 12.1l2.1 2.1M302.8 19.8l2.1 2.1M304.9 12.1l-2.1 2.1M297.2 19.8l-2.1 2.1" stroke="#9aa0a6" stroke-width="1.1" stroke-linecap="round"/>
+
+    <rect x="10" y="31" width="300" height="45" rx="8" fill="#1c1d20" stroke="#2e3035"/>
+    <circle cx="21" cy="44" r="3" fill="#e8b26a"/>
+    <text class="t status" x="30" y="48">正在下载</text>
+    <text class="t meta" x="301" y="48" text-anchor="end">63% · 4.20MiB/s · 00:09</text>
+    <rect x="19" y="56" width="282" height="4" rx="2" fill="#2b2d32"/>
+    <rect x="19" y="56" width="177" height="4" rx="2" fill="#e8b26a"/>
+    <text class="t sub" x="19" y="70">测试视频-(1080p30).mp4</text>
+
+    <rect x="10" y="82" width="128" height="26" rx="6" fill="#1c1d20" stroke="#2e3035"/>
+    <text class="t btn2" x="74" y="99" text-anchor="middle" fill="#eceef1">下载中…</text>
+    <rect x="143" y="82" width="86" height="26" rx="6" fill="#1c1d20" stroke="#2e3035"/>
+    <text class="t btn2" x="186" y="99" text-anchor="middle">获取曲奇</text>
+    <rect x="234" y="82" width="76" height="26" rx="6" fill="#1c1d20" stroke="#2e3035"/>
+    <text class="t btn2" x="272" y="99" text-anchor="middle">打开目录</text>
+
+    <line x1="10" y1="113" x2="310" y2="113" stroke="#2e3035"/>
+    <text class="t sum" x="12" y="120">▸ 最近记录</text>
+  </g>
+
+  <text class="t label" x="12" y="174">实际面板尺寸 320 × 122 px · 本图为按真实尺寸绘制的界面示意</text>
+</svg>

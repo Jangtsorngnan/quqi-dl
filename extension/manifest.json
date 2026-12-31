@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "曲奇获取",
+  "version": "4.5.0",
+  "description": "一键下载当前 YouTube 视频，或导出任意站点曲奇 Cookie：带实时进度条，Cookie 默认存程序根目录，全程本地运行。",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAs5KgbYfVwKJE4o4syIT5CsGv26096FD1Uv+iDdCKKYco5h1MYY35REr7OyFumrGTFPBRu92sB3etj/I6iNezLtOzN0/JXLEjwqsNXmdnKnKdg7QXuHMe7ol+o3wGmQ+4/UDEptMN/lxZIZfn7r89QBsPTJR2oWldAkktQfRfNa0dhErFt8uMpphYCyCXRaqzcPCxvVZx43vEuq4Jge1if+4CwEBniHNpwH32MO3nInmHhlMw0cy05f9JX82pjucbksUFMUmj2K+WwX0+gm566xDxzPktgqAqfLzCCP1DJVIU4j2/y328Nk6jajN1QBitbeq4ZvDVx3404AX2+NdTTQIDAQAB",
+  "permissions": [
+    "cookies",
+    "nativeMessaging",
+    "notifications",
+    "contextMenus",
+    "storage",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "background": {
+    "service_worker": "background.mjs",
+    "type": "module"
+  },
+  "options_page": "options.html",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "曲奇获取：打开下载面板",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  }
+}

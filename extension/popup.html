@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>曲奇获取</title>
+  <link rel="stylesheet" href="popup.css" />
+  <script src="popup.mjs" type="module" defer></script>
+</head>
+<body>
+  <header>
+    <img class="logo" src="icons/icon48.png" alt="" />
+    <h1>曲奇获取</h1>
+    <button id="settings" class="icon-btn" type="button" title="设置" aria-label="设置">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="3"></circle>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+      </svg>
+    </button>
+  </header>
+
+  <section class="card" id="statusCard">
+    <div class="status">
+      <span id="dot" class="dot"></span>
+      <strong id="status">等待下载</strong>
+      <span id="meta" class="meta"></span>
+    </div>
+    <div class="track"><div id="bar" class="bar"></div></div>
+    <div id="sub" class="subtitle">点「一键下载」开始</div>
+  </section>
+
+  <div class="actions">
+    <button id="download" class="btn-primary" type="button" title="仅 YouTube 视频页可下载">一键下载</button>
+    <button id="cookies" class="btn-sub" type="button" title="只导出当前站点 Cookie，不下载视频">获取曲奇</button>
+    <button id="openFolder" class="btn-sub" type="button">打开目录</button>
+  </div>
+
+  <details id="recent" class="recent">
+    <summary>最近记录</summary>
+    <ul id="list"></ul>
+  </details>
+</body>
+</html>

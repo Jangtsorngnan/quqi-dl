@@ -1,0 +1,32 @@
+# 本地运行时生成物的 v3 遗留路径（现生成于 %LOCALAPPDATA%\QuqiGet\，仓库外）
+native-host/com.quqi.cookies.json
+native-host/quqi_host.bat
+native-host/config.json
+native-host/__pycache__/
+*.pyc
+__pycache__/
+
+# 第三方可执行文件（由安装器从官方 Release 下载并校验 SHA-256）
+native-host/bin/
+*.exe
+
+# Cookie、任务状态与日志（含敏感信息）
+*.cookies
+cookies.txt
+youtube_cookies.txt
+*_cookies.txt
+config.store.json
+preferences.store.json
+jobs/
+current.json
+download.lock
+*.log
+*.part
+*.ytdl
+demo/
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
