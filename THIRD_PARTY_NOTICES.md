@@ -1,6 +1,6 @@
 # 第三方声明（Third-Party Notices）
 
-「曲奇获取」本体（Chrome 扩展 JS 与 Python Native Messaging host）以 GPL-3.0-or-later 授权，见 [LICENSE](LICENSE)。
+「曲奇下载」本体（Chrome 扩展 JS 与 Python Native Messaging host）以 GPL-3.0-or-later 授权，见 [LICENSE](LICENSE)。
 以下组件以各自独立协议授权；本文件仅作归属与合规说明，不变更其条款。
 
 ## 1. yt-dlp（随 Windows 发布包分发，源码仓库不含）

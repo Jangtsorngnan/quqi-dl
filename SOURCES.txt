@@ -10,6 +10,6 @@ Corresponding source is available at no charge from the upstream project:
 Third-party licenses bundled in that binary:
   THIRD_PARTY_LICENSES.txt in the upstream release assets.
 
-Source of Quqi Getter itself:
-  https://github.com/Jangtsorngnan/quqi-cookie-getter
+Source of Quqi DL itself:
+  https://github.com/Jangtsorngnan/quqi-dl
 License: GPL-3.0-or-later (see LICENSE.txt).

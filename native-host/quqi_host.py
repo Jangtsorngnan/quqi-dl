@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""曲奇获取 - 本地直写与 yt-dlp 下载组件（Chrome Native Messaging host: com.quqi.cookies）
+"""曲奇下载 - 本地直写与 yt-dlp 下载组件（Chrome Native Messaging host: com.quqi.cookies）
 
 协议：4 字节小端长度 + UTF-8 JSON；stdout 只允许输出协议帧，日志一律写 stderr。
 - Cookie 默认写入「程序根目录」的 youtube_cookies.txt（YouTube 家族）或 <site>_cookies.txt（其他站点）

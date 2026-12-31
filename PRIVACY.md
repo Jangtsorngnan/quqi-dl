@@ -1,6 +1,6 @@
 # 隐私政策（Privacy Policy）
 
-「曲奇获取」完全在本机运行，不设服务器、无遥测、无分析，不向第三方上传用户数据。Cookie 文件等同账号登录凭证，请自行保管。
+「曲奇下载」完全在本机运行，不设服务器、无遥测、无分析，不向第三方上传用户数据。Cookie 文件等同账号登录凭证，请自行保管。
 
 - **读取的数据**：仅在用户主动点击面板中的「一键下载」或「获取曲奇」时，通过 `chrome.cookies.getAll` 按当前活动标签页的可注册站点域名读取 Cookie（**包含该站点所有子域与 CHIPS 分区，可能含 `accounts.google.com` 等账号登录态**；绝不一次性导出其他站点 Cookie），经本机 Native Messaging 主机写入本地 Netscape 格式文件（默认 `<程序根目录>\<site>_cookies.txt`，YouTube 家族为 `youtube_cookies.txt`，或在设置中指定的曲奇目录）；不写回浏览器 Cookie，项目本身不设上传通道。但本机 `yt-dlp.exe` 会以 `--cookies` 参数读取 YouTube 的 Cookie 文件，向 YouTube 验证登录并访问用户请求的视频；安装器在需要升级时会访问 GitHub 官方 Release API 下载 `yt-dlp.exe`。
 - **本机进程**：`install.py` 在 `HKCU\Software\Google\Chrome\NativeMessagingHosts` 注册 `com.quqi.cookies`，生成指向本机绝对路径的 `.bat` 与 `.json`，并启动 Python 进程。该进程具备读写本机文件的权限（使用路径黑名单与 `os.path.realpath` 规范化校验，拒绝系统目录、重解析点、ADS 与组件自身目录），仅接受本扩展 origin 的 Native Messaging 调用。

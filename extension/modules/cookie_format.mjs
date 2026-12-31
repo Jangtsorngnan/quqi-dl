@@ -51,7 +51,7 @@ export const toNetscapeText = (cookies) => {
   }
   return [
     '# Netscape HTTP Cookie File',
-    '# Generated locally by 曲奇获取 - do not edit',
+    '# Generated locally by 曲奇下载 - do not edit',
     '',
     ...rows,
     '',

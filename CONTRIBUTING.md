@@ -20,8 +20,8 @@ python -m py_compile native-host/quqi_host.py native-host/install.py native-host
 - 不要提交含本机路径的清单/bat 文件或第三方二进制（`.exe`）。运行时生成物实际位于
   `%LOCALAPPDATA%\QuqiGet\`（仓库外）；`.gitignore` 中 `native-host/` 下几行是 v3 遗留路径。
 - 修改 `extension/manifest.json` 的 `key` 时，需同步修改 `native-host/quqi_host.py` 的
-  `EXT_ID`，并同步 `SECURITY.md`、`README.md` 中的扩展 ID；`install.py` 自动复用 `q.EXT_ID`，
-  CI 会校验扩展 ID 与版本一致性。
+  `EXT_ID`，并同步 `SECURITY.md` 与本文件中的扩展 ID（当前 `cclelndahbckbenkjhflpdbgdldlbecc`）；
+  `install.py` 自动复用 `q.EXT_ID`，CI 会校验扩展 ID 与版本一致性。
 - 新增第三方依赖时，同步更新 `THIRD_PARTY_NOTICES.md`，并更新 `PRIVACY.md` 生效日期。
 
 ## 代码风格

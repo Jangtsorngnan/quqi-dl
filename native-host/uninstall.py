@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""曲奇获取 - 注销本地直写组件（保留用户 Cookie 与下载目录，不删数据）"""
+"""曲奇下载 - 注销本地直写组件（保留用户 Cookie 与下载目录，不删数据）"""
 import winreg
 
 HOST_NAME = "com.quqi.cookies"

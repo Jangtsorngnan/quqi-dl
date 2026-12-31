@@ -2,7 +2,7 @@
 
 ## 支持范围
 
-仅支持最新版本的「曲奇获取」。本扩展是本机运行的 Chrome MV3 + Native Messaging 工具，
+仅支持最新版本的「曲奇下载」。本扩展是本机运行的 Chrome MV3 + Native Messaging 工具，
 所有 Cookie 与下载操作都在用户本机完成。
 
 ## 报告漏洞

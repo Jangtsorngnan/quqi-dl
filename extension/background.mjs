@@ -99,7 +99,7 @@ async function execute(action) {
     const site = siteOf(tab?.url);
     if (!site) {
       const msg = '当前页面不支持读取 Cookie';
-      await fail(settings, msg, '', '曲奇获取失败');
+      await fail(settings, msg, '', '下载失败');
       return { ok: false, error: msg };
     }
     try {
@@ -109,7 +109,7 @@ async function execute(action) {
       await notify(settings, '曲奇已获取', `已写入 ${res.path.split(/[\\/]/).pop() || 'cookies.txt'} · ${res.count} 条`, 'quqi-cookie');
       return res;
     } catch (err) {
-      await fail(settings, err.message, '', '曲奇获取失败');
+      await fail(settings, err.message, '', '下载失败');
       return { ok: false, error: err.message };
     }
   }

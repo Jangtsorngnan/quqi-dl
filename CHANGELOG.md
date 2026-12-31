@@ -2,6 +2,8 @@
 
 ## 4.5.0 (2026-12-29)
 
+- 更名为「曲奇下载 / Quqi DL」，简化面板标题与介绍，定位为一键下载视频网站（当前兼容 YouTube，后续扩展更多站点）。
+
 - 「获取曲奇」从仅 YouTube/Google 扩展为**任意 http(s) 站点**：按当前活动标签页现算可注册站点域名，采集该站点（含子域、全路径、Secure 与非 Secure）及 CHIPS 分区 Cookie，原子覆盖写入 `<程序根目录>\<site>_cookies.txt`；不同站点各自独立文件，绝不互相覆盖或污染 YouTube 下载凭证。
 - YouTube 家族（含 `youtu.be`）仍采集 `youtube.com` + `google.com` 并写入 `youtube_cookies.txt`，下载前刷新路径与 OVD 互操作完全不变；仅 YouTube 视频页触发点图标检测，非 YouTube 页不再误报「检测失败」。
 - 权限收放：`host_permissions` 扩为 `https://*/*` + `http://*/*`（非 Secure Cookie 必需），不申请 `tabs`；host 侧文件名白名单强制 `_cookies.txt` 后缀并做路径/重解析点校验，`cookie_format.mjs` 补 Unicode 行分隔符过滤。

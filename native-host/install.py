@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""曲奇获取 - 安装并自检本地直写组件（HKCU，无需管理员权限）"""
+"""曲奇下载 - 安装并自检本地直写组件（HKCU，无需管理员权限）"""
 import ctypes
 import datetime
 import hashlib
@@ -186,7 +186,7 @@ def main():
     manifest = os.path.join(WORK_DIR, HOST_NAME + ".json")
     q.atomic_write_bytes(manifest, json.dumps({
         "name": HOST_NAME,
-        "description": "Quqi Cookie Getter local file writer",
+        "description": "Quqi DL local file writer",
         "path": bat,
         "type": "stdio",
         "allowed_origins": [ORIGIN],
